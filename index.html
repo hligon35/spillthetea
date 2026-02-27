@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+
+  <title>SPILL THE TEA W/ COOKIE</title>
+  <meta name="description" content="Bite-sized tea. Big reactions. Tap to watch on YouTube." />
+
+  <meta property="og:title" content="SPILL THE TEA W/ COOKIE" />
+  <meta property="og:description" content="Bite-sized tea. Big reactions. Tap to watch on YouTube." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="teaLogo.jpg" />
+
+  <link rel="icon" href="teaLogo.jpg" />
+
+  <style>
+    :root{
+      --bg0:#07080a;
+      --bg1:#0d1016;
+      --text:#f4f6fb;
+      --muted:#a9b2c3;
+      --card:rgba(255,255,255,.06);
+      --cardBorder:rgba(255,255,255,.10);
+      --accent:#d9a35b;
+      --accent2:#e9c58e;
+      --shadow:rgba(0,0,0,.55);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(900px 420px at 18% 20%, rgba(217,163,91,.16), transparent 60%),
+                  radial-gradient(860px 520px at 82% 28%, rgba(233,197,142,.10), transparent 62%),
+                  linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    .steam{
+      position:fixed;
+      inset:-20% -20% auto -20%;
+      height:70vh;
+      pointer-events:none;
+      filter: blur(28px);
+      opacity:.65;
+      background:
+        radial-gradient(closest-side at 20% 60%, rgba(217,163,91,.22), transparent 70%),
+        radial-gradient(closest-side at 55% 40%, rgba(255,255,255,.10), transparent 72%),
+        radial-gradient(closest-side at 85% 62%, rgba(233,197,142,.16), transparent 75%);
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift{
+      from{ transform: translate3d(-2%, 0, 0) scale(1); }
+      to{ transform: translate3d(2%, 2%, 0) scale(1.04); }
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: clamp(18px, 5vw, 44px);
+    }
+
+    .card{
+      width:min(980px, 100%);
+      border:1px solid var(--cardBorder);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: 0 30px 70px var(--shadow);
+      border-radius: 22px;
+      overflow:hidden;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 0;
+    }
+
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .left{
+      padding: clamp(22px, 4.2vw, 46px);
+    }
+
+    .brandRow{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom: 18px;
+    }
+
+    .logo{
+      width:60px;
+      height:60px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: 0 14px 34px rgba(0,0,0,.40);
+    }
+
+    .tag{
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin:0;
+    }
+
+    h1{
+      margin: 8px 0 12px;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.03;
+    }
+
+    .sub{
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: clamp(15px, 1.75vw, 18px);
+      line-height: 1.55;
+      max-width: 60ch;
+    }
+
+    .ctaRow{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items:center;
+    }
+
+    .btn{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 15px;
+      color: #1a1207;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 18px 34px rgba(217,163,91,.18);
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .btn:focus{ outline: 2px solid rgba(233,197,142,.55); outline-offset: 2px; }
+    .btn:hover{ transform: translateY(-1px); filter: brightness(1.02); box-shadow: 0 22px 46px rgba(217,163,91,.22); }
+    .btn:active{ transform: translateY(0px) scale(.99); }
+
+    .btnSecondary{
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow:none;
+    }
+
+    .fine{
+      margin: 14px 0 0;
+      font-size: 13px;
+      color: rgba(169,178,195,.92);
+    }
+
+    .fine a{ color: rgba(233,197,142,.95); text-decoration: none; }
+    .fine a:hover{ text-decoration: underline; }
+
+    .right{
+      border-left: 1px solid rgba(255,255,255,.10);
+      padding: clamp(18px, 3.6vw, 36px);
+      display:flex;
+      align-items:stretch;
+      justify-content:center;
+      background:
+        radial-gradient(700px 360px at 40% 30%, rgba(217,163,91,.14), transparent 60%),
+        radial-gradient(520px 340px at 70% 70%, rgba(255,255,255,.06), transparent 65%);
+    }
+
+    @media (max-width: 900px){
+      .right{ border-left:none; border-top: 1px solid rgba(255,255,255,.10); }
+    }
+
+    .preview{
+      width: 100%;
+      max-width: 420px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.25);
+      padding: 16px;
+      display:flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chip{
+      display:inline-flex;
+      width:max-content;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      color: rgba(244,246,251,.92);
+      font-size: 13px;
+    }
+
+    .pulse{
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(233,197,142,.95);
+      box-shadow: 0 0 0 0 rgba(233,197,142,.35);
+      animation: pulse 1.65s ease-out infinite;
+    }
+
+    @keyframes pulse{
+      0%{ box-shadow: 0 0 0 0 rgba(233,197,142,.35); }
+      70%{ box-shadow: 0 0 0 14px rgba(233,197,142,0); }
+      100%{ box-shadow: 0 0 0 0 rgba(233,197,142,0); }
+    }
+
+    .quote{
+      margin:0;
+      color: rgba(169,178,195,.95);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .miniLogo{
+      width:100%;
+      aspect-ratio: 16/10;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .miniLogo img{
+      width: 86%;
+      height: 86%;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 22px rgba(0,0,0,.45));
+    }
+
+    .srOnly{
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip: rect(0,0,0,0);
+      white-space:nowrap;
+      border:0;
+    }
+  </style>
+</head>
+<body>
+  <div class="steam" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="card" aria-label="Spill The Tea landing page">
+      <div class="grid">
+        <div class="left">
+          <div class="brandRow">
+            <img class="logo" src="teaLogo.jpg" alt="Spill The Tea logo" />
+            <div>
+              <p class="tag">New tea served fresh</p>
+              <div class="srOnly" id="channelName">SPILL THE TEA W/ COOKIE</div>
+            </div>
+          </div>
+
+          <h1>SPILL THE TEA<br />W/ COOKIE</h1>
+          <p class="sub">
+            Innovative, quick-hit commentary—served warm.
+            If you came for the tea, you’re in the right place.
+          </p>
+
+          <div class="ctaRow">
+            <a class="btn" id="watchBtn" href="https://www.youtube.com/@SPILLTHETEAWITHCOOKIE?sub_confirmation=1" target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">▶</span>
+              Watch on YouTube
+            </a>
+
+            <a class="btn btnSecondary" href="https://www.youtube.com/@SPILLTHETEAWITHCOOKIE" target="_blank" rel="noopener noreferrer">
+              Visit the channel
+            </a>
+
+            <a class="btn btnSecondary" href="https://www.facebook.com/spill.the.tea.w.cookie" target="_blank" rel="noopener noreferrer">
+              Facebook page
+            </a>
+          </div>
+
+          <p class="fine">
+            Tip: share this page anywhere; it always routes to
+            <a href="https://www.youtube.com/@SPILLTHETEAWITHCOOKIE" target="_blank" rel="noopener noreferrer">@SPILLTHETEAWITHCOOKIE</a>.
+            Also on
+            <a href="https://www.facebook.com/spill.the.tea.w.cookie" target="_blank" rel="noopener noreferrer">Facebook</a>.
+          </p>
+
+          <noscript>
+            <p class="fine">JavaScript is off — links still work.</p>
+          </noscript>
+        </div>
+
+        <aside class="right" aria-label="What to expect">
+          <div class="preview">
+            <div class="chip"><span class="pulse" aria-hidden="true"></span>Now pouring</div>
+            <div class="miniLogo"><img src="teaLogo.jpg" alt="" /></div>
+            <p class="quote">
+              “Come for the curiosity. Stay for the receipts.”
+            </p>
+            <p class="quote">
+              Hit <strong>Watch on YouTube</strong> to jump straight into the latest tea.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Keep it simple: log a single outbound click event for debugging.
+    // No tracking pixels or external scripts.
+    (function () {
+      var watchBtn = document.getElementById('watchBtn');
+      if (!watchBtn) return;
+      watchBtn.addEventListener('click', function () {
+        try {
+          sessionStorage.setItem('stt_lastOutbound', String(Date.now()));
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>
